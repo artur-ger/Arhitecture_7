@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "arhitecture-7-auth"
+version = "0.1.0"
+description = "Микросервисы аутентификации и публикации сообщений с JWT"
+authors = ["You"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.115"
+uvicorn = { extras = ["standard"], version = "^0.30" }
+pydantic = "^2.9"
+psycopg2-binary = "^2.9"
+sqlalchemy = "^2.0"
+passlib = { extras = ["bcrypt"], version = "^1.7" }
+bcrypt = "4.0.1"
+python-jose = "^3.3"
+email-validator = "^2.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+httpx = "^0.27"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

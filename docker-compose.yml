@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: auth_posts_db
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d auth_posts_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  auth_service:
+    build:
+      context: ./auth_service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@postgres:5432/auth_posts_db
+      JWT_SECRET: super_secret_key_for_homework
+      JWT_ALGORITHM: HS256
+      TOKEN_EXPIRE_MINUTES: 60
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8100:8000"
+
+  posts_service:
+    build:
+      context: ./posts_service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@postgres:5432/auth_posts_db
+      JWT_SECRET: super_secret_key_for_homework
+      JWT_ALGORITHM: HS256
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8101:8001"
+
+volumes:
+  postgres_data:

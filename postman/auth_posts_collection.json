@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Auth + Posts HW",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"StrongPass123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8100/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8100",
+          "path": [
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"StrongPass123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8100/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8100",
+          "path": [
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello from Postman\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8101/messages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8101",
+          "path": [
+            "messages"
+          ]
+        }
+      }
+    }
+  ]
+}
